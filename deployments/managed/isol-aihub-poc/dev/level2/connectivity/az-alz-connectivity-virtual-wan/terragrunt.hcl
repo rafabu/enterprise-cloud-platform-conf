@@ -58,11 +58,12 @@ inputs = {
     vpn_connection = []
     er_gateway     = []
     er_connection  = []
-    # vWAN supports only "Standard" or "Premium" firewall SKUs
+    # vWAN supports "Basic", "Standard" or "Premium" firewall SKUs
     firewall = [
       "l2-connectivity-firewall-basic-sku"
     ]
     firewall_policy = [
+      # firewall policy SKU must match the firewall SKU
       "l2-connectivity-firewallpolicy-basic-sku"
     ]
   }
