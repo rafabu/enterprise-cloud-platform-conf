@@ -60,7 +60,7 @@ inputs = {
     er_connection  = []
     # vWAN supports only "Standard" or "Premium" firewall SKUs
     firewall = [
-      "l2-connectivity-firewall-standard-sku"
+      "l2-connectivity-firewall-basic-sku"
     ]
     firewall_policy = [
       "l2-connectivity-firewallpolicy-basic-sku"
