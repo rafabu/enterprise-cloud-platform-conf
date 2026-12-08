@@ -48,7 +48,8 @@ inputs = {
   ecp_archetype_definitions = {
     # Standard SKU: Enable spoke-to-spoke connectivity
     virtual_wan = [
-      "l2-connectivity-vwan-standard-sku"
+      "l2-connectivity-vwan-basic-sku" # use BASIC here - does not route but is free
+      # "l2-connectivity-vwan-standard-sku"
     ]
     virtual_hub = [
       "l2-connectivity-default-vwan-hub"
