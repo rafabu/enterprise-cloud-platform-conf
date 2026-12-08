@@ -1,0 +1,10 @@
+{
+    "artefactName": "IP-dark-contoso-office",
+    "displayName": "IPs: Dark Contoso (Office Locations)",
+    "isTrusted": true,
+    "ipRanges": [
+        {
+            "cidrAddress": "98.84.201.91/32"
+        }
+    ]
+}
