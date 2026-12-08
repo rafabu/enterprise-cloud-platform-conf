@@ -3,7 +3,7 @@ locals {
   #    if any is null-guid, its services are merged into management subscription
   #         NOTE: it is recommended to have a 5 subscription platform setup
   ecp_management_subscription_id   = "8213f3ae-159c-4de6-a144-ee6866ee14a4"
-  ecp_launchpad_subscription_id    = "1d2c9d67-81ae-474a-be6d-d8553bc54e7d"
+  ecp_launchpad_subscription_id    = "61de5036-4b92-424d-9c58-16720e561d6e"
   ecp_connectivity_subscription_id = "20368bdb-961b-4a4d-9b81-b7db95c52ce6"
   ecp_identity_subscription_id     = "00000000-0000-0000-0000-000000000000"
   ecp_security_subscription_id     = "00000000-0000-0000-0000-000000000000"
