@@ -1,5 +1,5 @@
 # includes merge "inputs", with last include taking precedence over previously defined.
-#     expose: allows content (e.g. locals) to be used by "include" 
+#     expose: allows content (e.g. locals) to be used by "include"
 
 # root common (via git submodule)
 include "root-common" {
@@ -32,7 +32,7 @@ include "unit-common" {
   path = format("%s/lib/terragrunt-common/ecp-v1/%s/unit-common.hcl", get_repo_root(), regexall("^.*(?:\\\\|/)(.+?(?:\\\\|/).+?(?:\\\\|/).+?)$", get_terragrunt_dir())[0][0])
 
   expose         = false
-  merge_strategy = "deep"
+  merge_strategy = "shallow"
 }
 
 locals {
@@ -58,6 +58,13 @@ inputs = {
     vpn_connection = []
     er_gateway     = []
     er_connection  = []
+    # vWAN supports "Basic", "Standard" or "Premium" firewall SKUs
+    firewall = [
+      "l2-connectivity-firewall-basic-sku"
+    ]
+    firewall_policy = [
+      # firewall policy SKU must match the firewall SKU
+      "l2-connectivity-firewallpolicy-basic-sku"
+    ]
   }
 }
-
