@@ -94,13 +94,13 @@ e.g.
 
 ### configuration folder
 
-- `cd [path]/enterprise-cloud-platform-conf\deployments\managed\[deployment folder]\[level]`
+- `cd [path]/enterprise-cloud-platform-conf/deployments/managed/[deployment folder]/[level]`
 
 ### terragrunt bootstrap
 
 setting up the local console's access environment
 
-- `terragrunt run plan --working-dir .\level0\bootstrap\az-launchpad-bootstrap-helper\`
+- `terragrunt run plan --working-dir ./level0/bootstrap/az-launchpad-bootstrap-helper/`
 
 Note: This is a local deployment to the bootstrap console environment only; no actual terraform resources are going to be created on the ECP Cloud services.
 
@@ -110,23 +110,23 @@ Expect this this step to take roughly **20 minutes**, depending on the performan
 
 1. Initialize the providers and cache
 
-- `terragrunt run init --working-dir .\level0\ --filter '!bootstrap/**' -- -upgrade`
+- `terragrunt run init --working-dir ./level0/ --filter '!bootstrap/**' -- -upgrade`
 
 2. Plan
 
-- `terragrunt run plan --all --working-dir .\level0\ --filter '!bootstrap/**' --filter '!finalizer/**'`
+- `terragrunt run plan --all --working-dir ./level0/ --filter '!bootstrap/**' --filter '!finalizer/**'`
 
 Note: During bootstrapping it is expected to see the odd MOCK value in the planned outputs. This is because no state exists yet, hence terragrunt cannot know the outputs of dependency units.
 
 3. Apply
 
-- `terragrunt run apply --all --working-dir .\level0\ --filter '!bootstrap/**' --filter '!finalizer/**'`
+- `terragrunt run apply --all --working-dir ./level0/ --filter '!bootstrap/**' --filter '!finalizer/**'`
 
 4. Move terraform states to backend
 
 IMPORTANT: Move local terraform states to the ECP Environment cloud backend. Simply re-run either the plan or the apply operation, this time including bootstrap and finalizer:
 
-- `terragrunt run plan --all --working-dir .\level0\`
+- `terragrunt run plan --all --working-dir ./level0/`
 
 Bootstrap will temporarily open remote access to the freshly created Azure blob storage account. Following this, at the start of each unit there will be a message by terragrunt's hook similar to this, confirming the move of the local terraform state file to the remote state:
 
@@ -179,22 +179,22 @@ When running the Deployment manually, the *bootstrap* module can facilitate re-o
 
 1. Enable remote access to backend
 
-- `terragrunt run plan --working-dir .\level0\bootstrap\az-launchpad-bootstrap-helper\`
+- `terragrunt run plan --working-dir ./level0/bootstrap/az-launchpad-bootstrap-helper/`
 
 2. Plan, review and Apply Level 1 (ecproot)
 
-- `terragrunt run plan --all --working-dir .\level1\ --filter 'ecproot/**'`
+- `terragrunt run plan --all --working-dir ./level1/ --filter 'ecproot/**'`
 - review
-- `terragrunt run apply --all --working-dir .\level1\ --filter 'ecproot/**'`
+- `terragrunt run apply --all --working-dir ./level1/ --filter 'ecproot/**'`
 
 3. Plan, review and Apply Level 1 (main)
 
-- `terragrunt run plan --all --working-dir .\level1\ --filter '!ecproot/**'`
+- `terragrunt run plan --all --working-dir ./level1/ --filter '!ecproot/**'`
 - review
-- `terragrunt run apply --all --working-dir .\level1\ --filter '!ecproot/**'`
+- `terragrunt run apply --all --working-dir ./level1/ --filter '!ecproot/**'`
 
 4. Plan. review and Apply Level 2
 
-- `terragrunt run plan --all --working-dir .\level2\`
+- `terragrunt run plan --all --working-dir ./level2/`
 - review
-- `terragrunt run apply --all --working-dir .\level2\`
+- `terragrunt run apply --all --working-dir ./level2/`
