@@ -16,6 +16,7 @@ locals {
   ecp_azure_devops_project_name                  = "ECP"
   ecp_azure_devops_automation_repository_name    = "ECP.Automation"
   ecp_azure_devops_configuration_repository_name = "ECP.Configuration"
+  ecp_azure_devops_pool_type                     = "ManagedDevOpsPool" # <<< change to 'MicrosoftHosted' if no quota is available
 
   env_azure_tags = {
     # "hidden-ecpTgUnitEnv" = format("%s/env.hcl", get_parent_terragrunt_dir())
@@ -45,6 +46,14 @@ inputs = merge(
   } : {},
   length(try(local.ecp_azure_root_parent_management_group_id, "")) > 0 ? {
     ecp_azure_root_parent_management_group_id = local.ecp_azure_root_parent_management_group_id
-  } : {}
+  } : {},
+  length(try(local.ecp_azure_devops_pool_type, "")) > 0 ? {
+    ecp_azure_devops_pool_type = local.ecp_azure_devops_pool_type
+  } : {},
+  {
+    # deploy only the private DNS zones we actually need for ACP Demo
+    # - storage account
+    # - key vault
+    # private_link_private_dns_zones_regex_filter = "^privatelink\\.(?:azurewebsites\\.net|blob\\.core\\.windows\\.net|file\\.core\\.windows\\.net|queue\\.core\\.windows\\.net|table\\.core\\.windows\\.net|vaultcore\\.azure\\.net)$"
+  }
 )
-  
